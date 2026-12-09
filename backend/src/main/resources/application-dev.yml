@@ -1,0 +1,22 @@
+# SOLO DESARROLLO LOCAL. Nunca usar estos valores fuera de tu máquina.
+# 127.0.0.1 (IPv4 explícito) evita rechazos de conexión cuando "localhost" resuelve a ::1 (IPv6).
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://127.0.0.1:5432/divulgacion}
+    username: ${DB_USER:divulgacion_app}
+    password: ${DB_PASSWORD:divulgacion_dev_pwd}
+  sql:
+    init:
+      mode: always                              # se ejecuta DESPUÉS de Flyway
+      encoding: UTF-8
+      data-locations: classpath:db/seed/data.sql
+      continue-on-error: false
+
+app:
+  security:
+    jwt:
+      secret: ${JWT_SECRET:ndBMqFv1ZqPZnfKlGcLoaijlKUp4vlHooQc581o1aPLYo0qtMrlxf49uXgBmi5Kc}
+
+logging:
+  level:
+    com.plataforma.divulgacion: DEBUG

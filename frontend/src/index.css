@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+/* ---------- Sistema visual institucional: fondo claro, azul marino + índigo ---------- */
+@theme {
+  --color-navy: #1b2a5c;        /* títulos y textos de énfasis (azul marino) */
+  --color-primary: #3730a3;     /* acento principal (índigo 800): contraste AAA sobre blanco */
+  --color-primary-soft: #eef0ff;/* fondo suave de elementos activos */
+  --color-success: #0f766e;
+  --color-success-soft: #e6f6f3;
+  --color-warning: #b45309;
+  --color-warning-soft: #fef3c7;
+  --color-danger: #b91c1c;
+  --color-danger-soft: #fee2e2;
+  --color-surface: #f5f7fb;     /* fondo de la aplicación */
+  --color-card: #ffffff;
+  --color-line: #e2e8f0;
+  --color-ink: #1e293b;
+  --color-muted: #55617a;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+html, body, #root { height: 100%; }
+body { background: var(--color-surface); color: var(--color-ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+
+:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
