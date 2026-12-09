@@ -24,7 +24,19 @@ Plataforma segura para la gestión de eventos de divulgación científica desarr
 ```
 *(Corre en segundo plano en Docker escuchando en `127.0.0.1:5433` para no interferir con instalaciones locales de PostgreSQL).*
 
+## 2. Instalación y puesta en marcha
+
+Todos los pasos parten de la carpeta raíz del proyecto (`plataforma/`).
+
+### Paso 1 · Levantar la base de datos (PostgreSQL 17.8)
+**Ubicación:** carpeta raíz `plataforma/`
+```bash
+./scripts/db-up.sh
+```
+*(Corre en segundo plano en Docker escuchando en `127.0.0.1:5433` para no interferir con instalaciones locales de PostgreSQL).*
+
 ### Paso 2 · Levantar el Backend (Terminal 1)
+**Ubicación:** carpeta `plataforma/backend/`
 Flyway aplica automáticamente el esquema (`V1__esquema_base.sql`) y carga los datos semilla (`data.sql`):
 ```bash
 cd backend
@@ -33,14 +45,7 @@ SPRING_PROFILES_ACTIVE=dev mvn spring-boot:run
 La API quedará disponible en `http://localhost:8080`.
 
 ### Paso 3 · Levantar el Frontend (Terminal 2)
-```bash
-cd frontend
-npm install
-npm run dev
-```
-La aplicación web quedará disponible en `http://localhost:5173`. Vite redirige automáticamente `/api` al backend (`8080`), por lo que no se requiere configuración extra de CORS en desarrollo.
-
-### Paso 3 · Levantar el Frontend (Terminal 2)
+**Ubicación:** carpeta `plataforma/frontend/` *(abre una nueva terminal en `plataforma/` y entra a `frontend/`)*
 ```bash
 cd frontend
 npm install
